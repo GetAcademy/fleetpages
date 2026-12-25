@@ -66,7 +66,7 @@ function publicDetail() {
   return publicShell(`
       <div class="public-body">
           <div class="breadcrumb">
-              ${btn('← Tilbake til flåten', 'go-preview', 'plain')}
+              ${btn(model.app.currentPage === 'shipPreview' ? 'Se hele flåten' : '← Tilbake til flåten', 'go-preview', 'plain')}
           </div>
           <div class="public-title">
               ${esc(v.name)}
@@ -101,13 +101,28 @@ function publicDetail() {
 }
 
 function previewToolbar() {
-  const destination = model.viewState.preview.returnPage === 'fleet' ? 'min flåte' : 'publiseringsinnstillinger';
+  const { returnPage, returnShipId } = model.viewState.preview;
+  const { currentPage, selectedShipId } = model.app;
+  const draft = currentPage === 'shipPreview' && !model.domain.published.has(selectedShipId);
+  const fromSettings = ['publishing', 'address', 'integration'].includes(returnPage);
+  let backLabel = '← Tilbake til min flåte';
+  if (fromSettings) backLabel = '← Tilbake til publiseringsinnstillinger';
+  if (returnPage === 'ship') {
+    backLabel = selectedShipId === returnShipId
+      ? '← Tilbake til redigering'
+      : '← Rediger ' + esc(getFleetShip(returnShipId).name);
+  }
+
   return `
-      <div class="preview-toolbar">
-          <div><strong>Forhåndsvis nettstedet</strong>
-              <span class="small">Slik ser flåten ut for besøkende.</span>
-          </div>
-          ${btn('← Tilbake til ' + destination, 'close-preview', 'preview-return')}
+    <div class="preview-toolbar">
+      <div>
+        <strong>${draft ? 'Forhåndsvisning av utkast' : 'Forhåndsvisning'}</strong>
+        <span class="small">${draft ? 'Fartøyet er ikke publisert.' : 'Slik ser siden ut for besøkende.'}</span>
       </div>
+      <div class="actions">
+        ${btn(backLabel, 'close-preview', 'preview-return')}
+        ${fromSettings ? '' : btn('Publiseringsinnstillinger', 'go-publishing', 'primary')}
+      </div>
+    </div>
   `;
 }

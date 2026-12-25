@@ -687,3 +687,19 @@
     display: none;
   }
 }
+
+#ship-prototype .preview-toolbar .actions {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#ship-prototype .preview-toolbar .actions button {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 550px) {
+  #ship-prototype .preview-toolbar .actions,
+  #ship-prototype .preview-toolbar .actions button {
+    width: 100%;
+  }
+}

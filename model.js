@@ -82,7 +82,9 @@ const model = {
       domainDraft: ''
     },
     preview: {
-      returnPage: 'publishing'
+      returnPage: 'publishing',
+      returnShipId: null,
+      scrollTop: 0
     },
     gallery: {
       sourceSelection: {},

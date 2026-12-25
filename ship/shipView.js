@@ -75,6 +75,7 @@ function ownDetail(v) {
                   <h2>${ico('ship')} Min flåte</h2>
                   <p>Egne opplysninger og overstyringer</p>
               </div>
+              ${btn(ico('external-link') + ' Forhåndsvis fartøy', 'preview-ship', 'cross-action')}
           </header>
           <div class="world-content">
               <section class="world-section">

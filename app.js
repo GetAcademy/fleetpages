@@ -8,6 +8,7 @@ const views = {
   integration: designPage,
   preview: publicFleet,
   publicShip: publicDetail,
+  shipPreview: publicDetail,
 };
 
 function updateView() {
@@ -15,7 +16,7 @@ function updateView() {
   let content = views[page]();
   if (page === 'home') {
     scene.className = 'scene home';
-  } else if (page === 'preview' || page === 'publicShip') {
+  } else if (isPreview(page)) {
     scene.className = 'scene preview';
     content = previewToolbar() + content;
   } else {
@@ -36,9 +37,9 @@ function onClick(event) {
   }
 
   const action = button.dataset.action;
+  if (action === 'go-preview' || action === 'preview-site' || action === 'preview-ship') return openPreview();
   if (action.startsWith('go-')) return navigate(action.slice(3));
   if (action.startsWith('detail-')) return navigate('ship', Number(action.slice(7)));
-  if (action === 'preview-site') return openPreview();
   if (action === 'close-preview') return closePreview();
   if (action.startsWith('public-')) return openPreview(Number(action.slice(7)));
   if (action === 'add-selected') return addSelectedShips();

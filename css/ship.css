@@ -154,3 +154,9 @@
 #ship-prototype .ship-world {
   overflow-wrap: anywhere;
 }
+
+#ship-prototype .own-detail [data-action="preview-ship"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
