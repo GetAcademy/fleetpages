@@ -20,7 +20,7 @@ body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; color:lig
 </head>
 <body>
 <div class="demo-shell">
-<header class="demo-label"><span>Klikkbar prototype · fiktive data</span></header>
+<header class="demo-label"><span>Klikkbar prototype · fiktive data</span><span>Logget inn som <strong>Fjordvik Havdrift AS</strong></span></header>
 <div id="ship-prototype">
 <style>
 #ship-prototype{--page:light-dark(#f4f7f8,#121e25);--panel:light-dark(#fff,#1b2a33);--ink:light-dark(#172f3e,#e6eff2);--sub:light-dark(#627581,#a0b6c0);--line:light-dark(#dce5e9,#354a55);--teal:light-dark(#087b83,#53c9c9);--teal-fill:light-dark(#e4f4f3,#163e43);--solid:#087b83;--navy:#173a4b;--warn:light-dark(#9c650d,#f1bf6c);--warn-bg:light-dark(#fff6df,#422f14);--ok:light-dark(#287855,#7bdbac);--ok-bg:light-dark(#e6f5ed,#193d32);--shadow:0 3px 12px #153a4b0b;color:var(--ink);font:14px/1.42 'Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box;color-scheme:light dark}
@@ -105,6 +105,68 @@ body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; color:lig
  #ship-prototype .formgrid{grid-template-columns:1fr}
  #ship-prototype .public-grid{grid-template-columns:1fr}
 }
+
+.demo-label{justify-content:space-between;align-items:center}
+.demo-label strong{font:inherit;font-weight:650;color:light-dark(#173a4b,#e6eff2)}
+#ship-prototype .scene.home{background:transparent;border:none;min-height:0;overflow:visible}
+#ship-prototype .home-body{padding:32px 0 30px}
+#ship-prototype .world-card{min-height:285px}
+#ship-prototype .app-header{min-height:66px}
+#ship-prototype .app-header .user .company-name{display:none}
+#ship-prototype .search-demo .demo-note{font-size:12px;color:var(--sub);margin-top:12px}
+#ship-prototype .search-demo input:disabled,#ship-prototype .search-demo select:disabled{cursor:not-allowed;background:light-dark(#eef3f8,#203346);color:var(--sub);opacity:1}
+#ship-prototype .search-demo .search{min-width:200px;margin:0}#ship-prototype .search-demo .search input{padding-left:10px!important}
+#ship-prototype .search-demo .search-line{display:flex;gap:10px;align-items:flex-end}
+#ship-prototype .search-demo .filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(90px,.65fr));gap:10px;margin-top:14px}
+#ship-prototype .search-demo .filter-grid label{margin:0;min-width:0}
+#ship-prototype .search-demo .search-line button{height:40px;align-self:flex-end}
+#ship-prototype .scene.combined{--page:light-dark(#f4f7f8,#142127)}
+#ship-prototype .ship-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+#ship-prototype .ship-columns.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ship-prototype .ship-world{border:1px solid;border-radius:15px;min-width:0;overflow:hidden}
+#ship-prototype .ship-world.source-detail{background:light-dark(#e8eff8,#1c314b);border-color:light-dark(#cbdced,#395774);color:light-dark(#24486f,#c5dbfb)}
+#ship-prototype .ship-world.own-detail{background:light-dark(#e5f3f0,#183e3a);border-color:light-dark(#c5e3dc,#315c55);color:light-dark(#075b60,#b1eae1)}
+#ship-prototype .ship-world .world-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);flex-wrap:wrap}
+#ship-prototype .ship-world .world-heading h2{font-size:20px;display:flex;align-items:center;gap:9px}
+#ship-prototype .ship-world .world-heading p{font-size:12px;margin-top:4px}
+#ship-prototype .ship-world .world-content{padding:19px;color:var(--ink)}
+#ship-prototype .ship-world .world-section{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);padding-top:17px;margin-top:17px}
+#ship-prototype .ship-world .world-section:first-child{border-top:none;padding-top:0;margin-top:0}
+#ship-prototype .ship-world .specs{gap:12px 15px}
+#ship-prototype .source-detail .specs .spec{border-color:light-dark(#c9d9e9,#3d566e)}
+#ship-prototype .source-detail .spec label{color:light-dark(#4d6781,#b1c6db)}
+#ship-prototype .source-detail .spec div{color:light-dark(#172f49,#e1ecfa)}
+#ship-prototype .source-detail .photo-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+#ship-prototype .ship-columns.both .source-detail .photo-top{display:block}
+#ship-prototype .ship-columns.both .source-detail .photo-top .photo-facts{margin-top:19px}
+#ship-prototype .source-detail .hero-photo{aspect-ratio:1.85}
+#ship-prototype .own-detail .field>span{font-size:13px}
+#ship-prototype .own-detail .field textarea{min-height:120px}
+#ship-prototype .own-detail .field input::placeholder{color:var(--sub);opacity:.9}
+#ship-prototype .own-detail .field-note{font-size:12px;color:var(--sub);margin-top:5px}
+#ship-prototype .own-detail .save-row{display:flex;justify-content:flex-end;margin-top:18px}
+#ship-prototype .own-detail .publish-block{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#ship-prototype .own-detail .check-row{font-size:14px}
+#ship-prototype .ship-heading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ship-prototype .ship-heading-actions button{min-height:39px}
+#ship-prototype .ship-context-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+#ship-prototype .ship-context-nav button{font-weight:600}
+@media(max-width:760px){
+ #ship-prototype .search-demo .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ship-prototype .ship-columns.both{grid-template-columns:1fr}
+ #ship-prototype .source-detail .photo-top{display:block}
+ #ship-prototype .source-detail .photo-top .photo-facts{margin-top:19px}
+ #ship-prototype .home-body{padding:22px 0}
+}
+@media(max-width:550px){
+ .demo-label{font-size:11px;gap:4px 12px}
+ .demo-label span{font-size:11px}
+ #ship-prototype .search-demo .search-line{flex-wrap:wrap;align-items:stretch}
+ #ship-prototype .search-demo .search-line button{width:100%}
+ #ship-prototype .ship-world .world-heading{padding:14px}
+ #ship-prototype .ship-world .world-content{padding:14px}
+ #ship-prototype .world-card{min-height:220px}
+}
 </style>
 <div id="ship-scene" class="scene"></div>
 <script>
@@ -117,48 +179,106 @@ const vessels=[
 {id:2,name:'Fjordvik Nordlys',type:'Offshore service',built:2018,imo:'9812357',mmsi:'257801220',flag:'Norge',call:'LJNM',loa:'65,2',breadth:'15,5',gt:'1 780',speed:'14',pic:1,company:'Fjordvik Havdrift AS',desc:'Et allsidig servicefartøy for offshore- og kystoperasjoner.'},
 {id:3,name:'Fjordvik Fjordbris',type:'Arbeidsbåt',built:2022,imo:'',mmsi:'258269900',flag:'Norge',call:'LF3890',loa:'14,9',breadth:'7,5',gt:'85',speed:'12',pic:2,company:'Fjordvik Havdrift AS',desc:'En effektiv katamaran for daglig drift og service.'},
 {id:4,name:'Fjordvik Havsund',type:'Servicefartøy',built:2021,imo:'9921346',mmsi:'258067210',flag:'Norge',call:'LMSE',loa:'24,0',breadth:'9,5',gt:'270',speed:'11',pic:3,company:'Fjordvik Havdrift AS',desc:'Fleksibelt servicefartøy for oppdrag nær kysten.'}];
-let active=8, selected=1, fleet=new Set([1,2,3]), published=new Set([1,2]), picked=new Set(), query='Fjordvik', searchType='Alle skipstyper', filter='', layout='cards', brand='#087b83', headline='#173a4b', font='Inter', fields={type:true,built:true,length:true,tonnage:false,imo:false}, domains=['www.fjordvik.example'], synced='I dag kl. 09.15', syncState='current', syncTimer=null, edited={}, editTab=0, designDevice='desktop';
+let active=8, selected=1, fleet=new Set([1,2,3]), published=new Set([1,2]), picked=new Set(), filter='', layout='cards', brand='#087b83', headline='#173a4b', font='Inter', fields={type:true,built:true,length:true,tonnage:false,imo:false}, domains=['www.fjordvik.example'], edited={1:{desc:vessels[0].desc},2:{desc:vessels[1].desc},3:{desc:vessels[2].desc}}, designDevice='desktop';
 let previewReturn=4;
 const publicUrl='https://fleet.example/fjordvik';
-const get=id=>vessels.find(v=>v.id===Number(id))||vessels[0];const data=id=>({...get(id),...(edited[id]||{})});
+const get=id=>vessels.find(v=>v.id===Number(id))||vessels[0];
+const data=id=>{const v=get(id),local=edited[id]||{};return {...v,name:local.name?.trim()||v.name,type:local.type?.trim()||v.type,desc:local.desc||''}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(label,action,cls='',attrs='')=>`<button class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
 const photo=(v,cls='')=>`<div class="ship-photo p${v.pic} ${cls}" role="img" aria-label="Illustrasjonsfoto av ${esc(v.name)}"></div>`;
 const status=(id)=>published.has(id)?`<span class="status">${ico('check-circle')} Publisert</span>`:`<span class="status draft">Utkast</span>`;
 const spec=(label,val)=>`<div class="spec"><label>${label}</label><div>${esc(val||'–')}</div></div>`;
-const facts=v=>`<div class="specs">${spec('Skipstype',v.type)}${spec('Byggeår',v.built)}${spec('IMO-nummer',v.imo)}${spec('Kallesignal',v.call)}${spec('Flagg',v.flag)}${spec('MMSI',v.mmsi)}${spec('Lengde (LOA)',v.loa+' m')}${spec('Bredde',v.breadth+' m')}${spec('Bruttotonnasje',v.gt+' GT')}${spec('Servicefart',v.speed+' kn')}</div>`;
-const syncNotice=(editing=false)=> syncState==='refreshing'?`<div class="notice amber syncspin">${ico('refresh-cw')}<div><strong>Henter nye data fra skipsdatabasen …</strong><br><span class="small">Viser sist tilgjengelige data · ${synced}</span></div></div>`:syncState==='updated'?`<div class="notice good">${ico('check-circle')}<div><strong>Nye data fra skipsdatabasen mottatt</strong><br><span class="small">Sist synkronisert akkurat nå. ${editing?'Dine egne overstyringer er beholdt.':'Opplysningene er oppdatert.'}</span></div></div>`:`<div class="notice good">${ico('check-circle')}<div><strong>Oppdatert fra skipsdatabasen</strong><br><span class="small">Sist synkronisert ${synced.toLowerCase()}</span></div><div class="spacer"></div>${btn('Oppdater nå','sync','plain')}</div>`;
-function show(n,id){if(id) selected=Number(id);active=Number(n);if(active===3&&!fleet.has(selected))selected=[...fleet][0]||1;if(active===7&&!published.has(selected))selected=[...published][0]||1;if(active===1)query=query||'';render()}
+
+const routes={0:'/min-flate',1:'/finn-skip',4:'/publisering/utseende',5:'/publisering/integrasjon',6:'/forhandsvisning',8:'/',9:'/publisering/publiseringsadresse'};
+const validVessel=id=>vessels.some(v=>v.id===Number(id));
+function routeFor(page,id){return '#'+(page===2?'/skip/'+id:page===7?'/forhandsvisning/skip/'+id:routes[page]||'/')}
+function parseRoute(){
+ const path=window.location.hash.slice(1).replace(/\/$/,'')||'/';
+ const exact=Object.entries(routes).find(([,value])=>value===path);
+ if(exact)return {page:Number(exact[0]),id:null};
+ const match=path.match(/^\/(skip|forhandsvisning\/skip)\/(\d+)$/);
+ if(match&&validVessel(match[2]))return {page:match[1]==='skip'?2:7,id:Number(match[2])};
+ return {page:8,id:null};
+}
+function setRoute(page,id,write=true){
+ active=page===3?2:Number(page);
+ if(id&&validVessel(id))selected=Number(id);
+ const hash=routeFor(active,selected);
+ if(write&&window.location.hash!==hash)window.history.pushState(null,'',hash);
+ render();
+ if(write)window.scrollTo({top:0,behavior:'auto'});
+}
+function show(n,id){setRoute(Number(n),id)}
+function readRoute(){const {page,id}=parseRoute();const hash=routeFor(page,id||selected);if(window.location.hash!==hash)window.history.replaceState(null,'',hash);setRoute(page,id,false)}
+window.addEventListener('popstate',readRoute);
+window.addEventListener('hashchange',readRoute);
 function panel(title,sub,actions,body){return `<div class="heading"><div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div><div class="actions">${actions||''}</div></div>${body}`}
+
 
 function appHeader(world){
  const source=world==='source',own=world==='own';
- const title=source?'Shipping Publications':'FleetPages';
- const note=source?'Skipsdatabasen · kildedata (kun lesing)':own?'Din flåte og nettpublisering':'Fjordvik Havdrift AS';
- return `<header class="app-header ${source?'source-header':own?'own-header':''}"><div class="context-brand"><span class="mark">${ico(source?'database':'waves')}</span><div><div class="context-name">${title}</div><div class="context-note">${note}</div></div></div><div class="user">${world==='home'?'<span class="avatar">FH</span>':btn('← Forside','go-8','context-button')}${world==='home'?'':'<span class="company-name">Fjordvik Havdrift AS</span>'}</div></header>`;
+ return `<header class="app-header ${source?'source-header':own?'own-header':''}"><div class="context-brand"><span class="mark">${ico(source?'database':'waves')}</span><div><div class="context-name">${source?'Shipping Publications':'FleetPages'}</div><div class="context-note">${source?'Skipsdatabasen · kildedata (kun lesing)':world==='combined'?'Skipsopplysninger':'Din flåte og nettpublisering'}</div></div></div><div class="user">${btn('← Forside','go-8','context-button')}</div></header>`;
 }
 function homePage(){
- return appHeader('home')+`<main class="home-body"><h1>Hva vil du gjøre?</h1><div class="home-grid">
+ return `<main class="home-body"><div class="home-grid">
  <section class="world-card source-card"><div class="world-icon">${ico('database')}</div><h2>Shipping Publications</h2><p>Søk i skipsdatabasen, se originale skipsopplysninger og legg skip til i din egen flåte.</p><div class="world-actions">${btn('Finn skip '+ico('arrow-right'),'go-1','world-primary')}</div></section>
  <section class="world-card fleet-card"><div class="world-icon">${ico('ship')}</div><h2>FleetPages</h2><p>Administrer din egen flåte og hvordan den presenteres på nettstedet ditt.</p><div class="world-actions">${btn('Min flåte '+ico('arrow-right'),'go-0','world-primary')}${btn('Publiseringsinnstillinger '+ico('arrow-right'),'go-4','world-secondary')}</div></section>
  </div></main>`;
 }
+
 function shell(content){
- const source=active===1||active===2;
- const nav=source?'':`<nav class="world-nav" aria-label="FleetPages">${btn(ico('ship')+' Min flåte','go-0','nav '+([0,3].includes(active)?'active':''),[0,3].includes(active)?'aria-current="page"':'')}${btn(ico('globe')+' Publiseringsinnstillinger','go-4','nav '+([4,5,9].includes(active)?'active':''),[4,5,9].includes(active)?'aria-current="page"':'')}</nav>`;
- return appHeader(source?'source':'own')+nav+`<main class="main">${content}</main>`;
+ const combined=active===2&&fleet.has(selected);
+ const source=active===1||(active===2&&!combined);
+ const nav=source||combined?'':`<nav class="world-nav" aria-label="FleetPages">${btn(ico('ship')+' Min flåte','go-0','nav '+(active===0?'active':''),active===0?'aria-current="page"':'')}${btn(ico('globe')+' Publiseringsinnstillinger','go-4','nav '+([4,5,9].includes(active)?'active':''),[4,5,9].includes(active)?'aria-current="page"':'')}</nav>`;
+ return appHeader(combined?'combined':source?'source':'own')+nav+`<main class="main">${content}</main>`;
 }
 function fleetMatches(){const q=filter.trim().toLowerCase();return [...fleet].map(data).filter(v=>!q||[v.name,v.type,v.imo,v.mmsi,v.call].some(x=>String(x??'').toLowerCase().includes(q)))}
-function fleetRows(vs){return vs.map(v=>`<tr><td><div class="cellship">${photo(v,'thumb')}<div>${btn(esc(v.name),'edit-'+v.id,'name-btn')}<span class="small muted">${esc(v.type)} · ${esc(v.loa)} m</span></div></div></td><td>${esc(v.built)}</td><td>${status(v.id)}</td><td>${btn('Rediger','edit-'+v.id)}</td></tr>`).join('')||'<tr><td colspan="4">Ingen skip matcher søket.</td></tr>'}
+function fleetRows(vs){return vs.map(v=>`<tr><td><div class="cellship">${photo(v,'thumb')}<div>${btn(esc(v.name),'detail-'+v.id,'name-btn')}<span class="small muted">${esc(v.type)} · ${esc(v.loa)} m</span></div></div></td><td>${esc(v.built)}</td><td>${status(v.id)}</td><td>${btn('Åpne','detail-'+v.id)}</td></tr>`).join('')||'<tr><td colspan="4">Ingen skip matcher søket.</td></tr>'}
 function updateFleetFilter(){const vs=fleetMatches();root.querySelector('#fleet-rows').innerHTML=fleetRows(vs);root.querySelector('#fleet-count').textContent=`${vs.length} av ${fleet.size} skip`}
 
 function fleetPage(){const vs=fleetMatches();return panel('Min flåte',`${fleet.size} skip i porteføljen · ${published.size} publisert`,btn(ico('plus')+' Legg til skip','go-1','primary'),`<div class="panel"><div class="toolbar"><div class="search">${ico('search')}<input id="fleet-filter" aria-label="Søk i min flåte" placeholder="Søk i min flåte" value="${esc(filter)}"></div>${btn(ico('external-link')+' Forhåndsvis nettstedet','preview-site')}</div><div class="tablewrap"><table><thead><tr><th>Skip</th><th>Byggeår</th><th>Publisering</th><th>Handling</th></tr></thead><tbody id="fleet-rows">${fleetRows(vs)}</tbody></table></div><div class="foot" id="fleet-count" aria-live="polite">${vs.length} av ${fleet.size} skip</div></div><div class="section-h" style="margin-top:22px"><h2>Nettpublisering</h2></div><div class="panel pad"><div class="row"><div><span class="status">${ico('globe')} Aktiv</span><p style="margin-top:7px;font-weight:600">${publicUrl}</p><p class="muted small">${published.size} skip synlige for besøkende</p></div><div class="spacer"></div>${btn('Publiseringsinnstillinger','go-4')}</div></div>`)}
-function matchingSource(){const q=query.trim().toLowerCase();return vessels.filter(v=>(!q||[v.name,v.company,v.imo,v.mmsi,v.call].some(a=>String(a).toLowerCase().includes(q)))&&(searchType==='Alle skipstyper'||v.type===searchType))}
-function findPage(){const list=matchingSource();const count=list.filter(v=>picked.has(v.id)&&!fleet.has(v.id)).length;return panel('Finn skip','Søk i skipsdatabasen til Shipping Publications.',btn('Gå til min flåte '+ico('arrow-right'),'go-0','cross-link'),`<div class="panel pad" style="margin-bottom:16px"><div class="row"><div class="search">${ico('search')}<input id="search-vessels" aria-label="Søk i skipsdatabasen" value="${esc(query)}" placeholder="Skipsnavn, rederi, IMO eller MMSI"></div>${btn('Søk','do-search','primary')}</div><div class="row" style="margin-top:10px"><select id="search-type" aria-label="Skipstype" style="width:auto"><option>Alle skipstyper</option>${['Arbeidsbåt','Offshore service','Servicefartøy'].map(t=>`<option ${searchType===t?'selected':''}>${t}</option>`).join('')}</select><span class="muted small">${ico('lock')} Kun lesing</span></div></div><div class="panel"><div class="toolbar"><strong>${list.length} treff</strong><div class="spacer"></div>${btn(ico('plus')+' Legg til i min flåte ('+count+')','add-selected','cross-action',count?'':'disabled')}</div><div class="tablewrap"><table><thead><tr><th><input type="checkbox" aria-label="Velg alle nye skip" id="select-all" ${list.some(v=>!fleet.has(v.id))&&list.filter(v=>!fleet.has(v.id)).every(v=>picked.has(v.id))?'checked':''}></th><th>Skip</th><th>IMO / MMSI</th><th>Byggeår</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td><input aria-label="Velg ${esc(v.name)}" type="checkbox" data-pick="${v.id}" ${fleet.has(v.id)?'disabled checked':picked.has(v.id)?'checked':''}></td><td><div class="cellship">${photo(v,'thumb')}<div>${btn(esc(v.name),'detail-'+v.id,'name-btn')}<span class="small muted">${v.type}</span></div></div></td><td>${v.imo||v.mmsi}<br><span class="muted small">${v.loa} m · NOR</span></td><td>${v.built}</td><td>${fleet.has(v.id)?btn('Åpne i min flåte '+ico('arrow-right'),'edit-'+v.id,'cross-link'):btn('+ Legg til i min flåte','add-'+v.id,'cross-action')}</td></tr>`).join('')||'<tr><td colspan="5">Ingen treff.</td></tr>'}</tbody></table></div><div class="foot">${list.length} skip · velg flere for å importere samtidig</div></div>`)}
-function detailPage(){const v=get(selected);return panel(v.name,'Originale skipsopplysninger · kun lesing',fleet.has(v.id)?btn('Åpne i min flåte '+ico('arrow-right'),'edit-'+v.id,'cross-action'):btn(ico('plus')+' Legg til i min flåte','add-'+v.id,'cross-action'),`<div class="breadcrumb">${btn('← Til søkeresultater','go-1','plain')}</div>${syncNotice()}<div class="panel pad detail"> <div>${photo(v,'hero-photo')}<div class="caption">Illustrasjonsfoto · eksempeldata</div></div><div><h2>Hovedopplysninger</h2>${facts(v)}</div></div><div class="split"><div class="panel pad"><h2>Bygging og rederi</h2><div class="specs">${spec('Rederi',v.company)}${spec('Eierrolle','Managing owner')}${spec('Byggeår',v.built)}${spec('Skrogmateriale','Aluminium')}</div></div><div class="panel pad"><h2>Tekniske data</h2><div class="specs">${spec('Kapasitet','Batteripakke')}${spec('Fremdrift','Hybrid')}${spec('Utstyr','Dekkskran / vinsj')}${spec('Servicefart',v.speed+' kn')}</div></div></div>`)}
-function field(label,key,value,source='',readonly=false){return `<label class="field"><span>${label}${source?`<small class="source-label">${ico(readonly?'lock':'database')}${source}</small>`:''}</span><input ${readonly?'readonly':''} data-edit="${key}" value="${esc(value)}"></label>`}
-function editPage(){const v=data(selected);const tabs=['Hovedopplysninger','Tekniske data','Bilder og tekst'];let section='';if(editTab===0)section=`<div class="formgrid">${field('Visningsnavn','name',v.name,'Kan overstyres')}${field('IMO-nummer','imo',v.imo||'Ikke oppgitt','Kildedata',true)}${field('Skipstype','type',v.type,'Kildedata')}${field('Byggeår','built',v.built,'Kildedata')}${field('Flagg','flag',v.flag,'Kildedata')}${field('Kallesignal','call',v.call,'Kildedata')}</div><label class="field"><span>Presentasjonstekst</span><textarea data-edit="desc">${esc(v.desc)}</textarea></label>`;else if(editTab===1)section=`<div class="formgrid">${field('Lengde (m)','loa',v.loa,'Kildedata')}${field('Bredde (m)','breadth',v.breadth,'Kildedata')}${field('Bruttotonnasje (GT)','gt',v.gt,'Kildedata')}${field('Servicefart (kn)','speed',v.speed,'Kildedata')}</div><div class="notice">${ico('info')}<span>Egne felt overstyrer kildedata bare i din flåtepresentasjon.</span></div>`;else section=`${photo(v,'hero-photo')}<div class="caption">Hovedbilde for offentlig presentasjon.</div><label class="field" style="margin-top:15px"><span>Presentasjonstekst</span><textarea data-edit="desc">${esc(v.desc)}</textarea></label>`;return panel('Rediger '+esc(v.name),'Opplysninger for Fjordvik Havdrift AS',btn('Lagre endringer','save','primary'),`<div class="breadcrumb">${btn('← Min flåte','go-0','plain')} · ${status(v.id)} · ${btn('Se originale skipsopplysninger','detail-'+v.id,'plain')}</div>${syncNotice(true)}<div class="design-grid edit-grid"><div class="panel pad"><div class="subnav">${tabs.map((t,i)=>btn(t,'edit-tab-'+i,editTab===i?'active':'')).join('')}</div>${section}<div class="muted small">Overstyringer lagres kun for dette rederiet.</div></div><div style="display:grid;gap:12px"><div class="panel pad"><div class="section-h"><h2>Publisering</h2></div><label class="check-row"><input type="checkbox" id="publish-toggle" ${published.has(v.id)?'checked':''}> Vis skipet på nettsiden</label><p class="muted small" style="margin-top:10px">${published.has(v.id)?'Synlig i den offentlige flåteoversikten.':'Ikke synlig for besøkende ennå.'}</p></div><div class="panel pad"><h2>Hovedbilde</h2><div style="margin-top:11px">${photo(v,'hero-photo')}</div><p class="muted small" style="margin-top:8px">Illustrasjonsfoto</p>${btn('Bilder og tekst','edit-tab-2','plain')}</div></div></div>`)}
 
+function matchingSource(){return vessels}
+function findPage(){
+ const list=matchingSource(), count=list.filter(v=>picked.has(v.id)&&!fleet.has(v.id)).length;
+ return panel('Finn skip','',btn('Gå til min flåte '+ico('arrow-right'),'go-0','cross-link'),`<div class="panel pad search-demo" style="margin-bottom:16px">
+ <div class="search-line"><label class="field search" style="margin:0"><span>Skipsnavn, rederi eller identifikator</span><input aria-label="Søk i skipsdatabasen" value="Fjordvik" disabled></label>${btn('Søk','do-search','primary','disabled')}</div>
+ <div class="filter-grid">
+ <label class="field"><span>Skipstype / kategori</span><select disabled><option>Alle</option></select></label>
+ <label class="field"><span>Flagg</span><select disabled><option>Alle</option></select></label>
+ <label class="field"><span>Rederinasjon</span><select disabled><option>Alle</option></select></label>
+ <label class="field"><span>Byggeår fra</span><input type="text" placeholder="År" disabled></label>
+ <label class="field"><span>Byggeår til</span><input type="text" placeholder="År" disabled></label>
+ </div><p class="demo-note">${ico('info')} Dette er et eksempelsøk. Søk og filtre er deaktivert i prototypen; treffene nedenfor er fiktive.</p>
+ </div><div class="panel"><div class="toolbar"><strong>${list.length} treff</strong><div class="spacer"></div>${btn(ico('plus')+' Legg til i min flåte ('+count+')','add-selected','cross-action',count?'':'disabled')}</div><div class="tablewrap"><table><thead><tr><th><input type="checkbox" aria-label="Velg alle nye skip" id="select-all" ${list.some(v=>!fleet.has(v.id))&&list.filter(v=>!fleet.has(v.id)).every(v=>picked.has(v.id))?'checked':''} ${list.every(v=>fleet.has(v.id))?'disabled':''}></th><th>Skip</th><th>IMO / MMSI</th><th>Byggeår</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td><input aria-label="Velg ${esc(v.name)}" type="checkbox" data-pick="${v.id}" ${fleet.has(v.id)?'disabled checked':picked.has(v.id)?'checked':''}></td><td><div class="cellship">${photo(v,'thumb')}<div>${btn(esc(v.name),'detail-'+v.id,'name-btn')}<span class="small muted">${esc(v.type)}</span></div></div></td><td>${esc(v.imo||v.mmsi)}<br><span class="muted small">${esc(v.loa)} m · NOR</span></td><td>${esc(v.built)}</td><td>${fleet.has(v.id)?'<span class="status"> '+ico('check-circle')+' I min flåte</span>':btn('+ Legg til i min flåte','add-'+v.id,'cross-action')}</td></tr>`).join('')}</tbody></table></div></div>`)
+}
+function sourceDetail(v,combined){
+ return `<section class="ship-world source-detail"><header class="world-heading"><div><h2>${ico('database')} ${combined?'Shipping Publications':'Originale skipsopplysninger'}</h2>${combined?'<p>Kildedata · kun lesing</p>':''}</div></header>
+ <div class="world-content">
+ <div class="photo-top"><div>${photo(v,'hero-photo')}<p class="caption">Illustrasjonsfoto</p></div><div class="photo-facts"><h3>Hovedopplysninger</h3><div class="specs">${spec('Skipsnavn',v.name)}${spec('Skipstype',v.type)}${spec('IMO-nummer',v.imo)}${spec('MMSI',v.mmsi)}${spec('Kallesignal',v.call)}${spec('Flagg',v.flag)}</div></div></div>
+ <section class="world-section"><h3>Rederi og bygging</h3><div class="specs">${spec('Rederi',v.company)}${spec('Eierrolle','Managing owner')}${spec('Byggeår',v.built)}${spec('Skrogmateriale','Aluminium')}</div></section>
+ <section class="world-section"><h3>Mål og tonnasje</h3><div class="specs">${spec('Lengde (LOA)',v.loa+' m')}${spec('Bredde',v.breadth+' m')}${spec('Bruttotonnasje',v.gt+' GT')}${spec('Servicefart',v.speed+' kn')}</div></section>
+ <section class="world-section"><h3>Kapasitet og utstyr</h3><div class="specs">${spec('Kapasitet','Batteripakke')}${spec('Fremdrift','Hybrid')}${spec('Utstyr','Dekkskran / vinsj')}</div></section>
+ </div></section>`
+}
+function overrideField(label,key,value,original){
+ return `<label class="field"><span>${label}</span><input data-edit="${key}" value="${esc(value||'')}" placeholder="${esc(original)}"></label>`;
+}
+function ownDetail(v){
+ const local=edited[v.id]||{};
+ return `<section class="ship-world own-detail"><header class="world-heading"><div><h2>${ico('ship')} Min flåte</h2><p>Egne opplysninger og overstyringer</p></div>${status(v.id)}</header>
+ <div class="world-content">
+ <section class="world-section"><h3 style="margin-bottom:6px">Presentasjon</h3><p class="muted small" style="margin-bottom:14px">Tomme overstyringsfelt bruker verdiene fra skipsdatabasen.</p>${overrideField('Visningsnavn','name',local.name,v.name)}${overrideField('Visningstype','type',local.type,v.type)}<label class="field"><span>Presentasjonstekst</span><textarea data-edit="desc" placeholder="Skriv en egen beskrivelse av skipet">${esc(local.desc||'')}</textarea></label></section>
+ <section class="world-section"><h3>Hovedbilde</h3><p class="muted small" style="margin-top:7px">Bruker bildet fra Shipping Publications.</p></section>
+ <section class="world-section"><h3>Nettpublisering</h3><label class="check-row" style="margin-top:13px"><input type="checkbox" id="publish-toggle" ${published.has(v.id)?'checked':''}> Vis skipet på nettstedet</label><p class="muted small" style="margin-top:7px">${published.has(v.id)?'Synlig for besøkende.':'Ikke synlig for besøkende ennå.'}</p></section>
+ <div class="save-row">${btn('Lagre endringer','save','cross-action')}</div></div></section>`
+}
+function detailPage(){
+ const v=get(selected),inFleet=fleet.has(v.id);
+ const actions=inFleet?'':btn(ico('plus')+' Legg til i min flåte','add-'+v.id,'cross-action');
+ return `<nav class="ship-context-nav" aria-label="Skipsnavigasjon">${btn('← Finn skip','go-1','plain')}${inFleet?btn('← Min flåte','go-0','plain'):''}</nav>`+panel(esc(v.name),'',actions,`<div class="ship-columns ${inFleet?'both':''}">${sourceDetail(v,inFleet)}${inFleet?ownDetail(v):''}</div>`)
+}
 function publicationTabs(which){return `<nav class="subnav" aria-label="Publiseringsinnstillinger">${[[4,'Utseende'],[9,'Publiseringsadresse'],[5,'Integrasjon']].map(([n,label])=>btn(label,'go-'+n,which===n?'active':'',which===n?'aria-current="page"':'')).join('')}</nav>`}
 const previewButton=()=>btn(ico('external-link')+' Forhåndsvis nettstedet','preview-site','primary');
 function miniPreview(){const vs=[...published].map(data);return `<div class="mini-browser" style="max-width:${designDevice==='mobile'?'245px':'100%'};margin:auto"><div class="mini-bar">${ico('lock')} ${publicUrl.replace('https://','')}</div><div class="mini-page" style="font-family:${font==='Georgia'?'Georgia,serif':font==='Arial'?'Arial,sans-serif':'Inter,system-ui,sans-serif'}"><div style="color:${headline};font-size:18px;font-weight:700">Vår flåte</div><div style="font-size:11px;color:#607681;margin-top:4px">Fartøy tilpasset krevende maritime operasjoner.</div><div class="minicards ${layout==='list'?'list':''}">${vs.slice(0,4).map(v=>`<div class="mini-card">${photo(v)}<div><strong style="color:${headline}">${esc(v.name)}</strong><br><span style="color:#647782">${fields.type?esc(v.type):''}${fields.length?' · '+esc(v.loa)+' m':''}</span><div style="color:${brand};padding:6px 0 0;font-size:10px">Se fartøy →</div></div></div>`).join('')||'<div class="muted">Ingen publiserte skip</div>'}</div></div></div>`}
@@ -169,24 +289,24 @@ function integrationPage(){return panel('Publiseringsinnstillinger','Bygg flåte
 const publicShell=body=>`<div class="public" style="--brand:${brand};--headline:${headline};font-family:${font==='Georgia'?'Georgia,serif':font==='Arial'?'Arial,sans-serif':'Inter,system-ui,sans-serif'}"><header class="public-top"><div class="public-word">FJORDVIK<small>HAVDRIFT</small></div><div class="public-nav"><span>Om oss</span><strong>Vår flåte</strong><span>Kontakt</span></div></header>${body}<div class="public-foot">Fjordvik Havdrift AS · Eksempelvisning</div></div>`;
 function publicCard(v){return `<article class="public-card">${photo(v)}<div class="pcbody"><h2>${esc(v.name)}</h2><p>${fields.type?esc(v.type):''}</p><div class="shipfacts">${fields.length?`<div><b>${esc(v.loa)} m</b>Lengde</div>`:''}${fields.built?`<div><b>${esc(v.built)}</b>Byggeår</div>`:''}${fields.tonnage?`<div><b>${esc(v.gt)}</b>GT</div>`:''}${fields.imo?`<div><b>${esc(v.imo||'–')}</b>IMO</div>`:''}</div>${btn('Se fartøy '+ico('arrow-right'),'public-'+v.id)}</div></article>`}
 function publicFleet(){const vs=[...published].map(data);return publicShell(`<div class="public-body"><div class="public-title">Vår flåte</div><p style="color:#607781;font-size:14px;max-width:580px">Fartøy tilpasset krevende maritime operasjoner langs norskekysten.</p><div class="public-grid ${layout==='list'?'list':''}">${vs.map(publicCard).join('')||'<p>Ingen fartøy publisert.</p>'}</div></div>`)}
-function publicDetail(){const v=data(selected);return publicShell(`<div class="public-body"><div class="breadcrumb">${btn('← Tilbake til flåten','go-6','plain')}</div><div class="public-title">${esc(v.name)}</div><p style="color:#607781;font-size:13px">${esc(v.type)} · ${esc(v.built)}</p><div class="public-detail"><div>${photo(v,'hero-photo')}<div style="font-size:10px;color:#687f85;margin-top:5px">Illustrasjonsfoto</div></div><div class="facts-panel"><h2>Tekniske spesifikasjoner</h2><div class="specs">${spec('Lengde',v.loa+' m')}${spec('Bredde',v.breadth+' m')}${spec('Byggeår',v.built)}${spec('Bruttotonnasje',v.gt+' GT')}${spec('Hastighet',v.speed+' kn')}${spec('IMO-nummer',v.imo)}</div></div></div><div class="public-info"><h2 style="margin-bottom:8px">Om fartøyet</h2><p>${esc(v.desc)}</p></div></div>`)}
+function publicDetail(){const v=data(selected);return publicShell(`<div class="public-body"><div class="breadcrumb">${btn('← Tilbake til flåten','go-6','plain')}</div><div class="public-title">${esc(v.name)}</div><p style="color:#607781;font-size:13px">${esc(v.type)} · ${esc(v.built)}</p><div class="public-detail"><div>${photo(v,'hero-photo')}<div style="font-size:10px;color:#687f85;margin-top:5px">Illustrasjonsfoto</div></div><div class="facts-panel"><h2>Tekniske spesifikasjoner</h2><div class="specs">${spec('Lengde',v.loa+' m')}${spec('Bredde',v.breadth+' m')}${spec('Byggeår',v.built)}${spec('Bruttotonnasje',v.gt+' GT')}${spec('Hastighet',v.speed+' kn')}${spec('IMO-nummer',v.imo)}</div></div></div>${v.desc?`<div class="public-info"><h2 style="margin-bottom:8px">Om fartøyet</h2><p>${esc(v.desc)}</p></div>`:''}</div>`)}
 
 function render(){
- const world=active===8?'home':active===1||active===2?'source':active===6||active===7?'preview':'own';
+ const world=active===8?'home':active===2&&fleet.has(selected)?'combined':active===1||active===2?'source':active===6||active===7?'preview':'own';
  scene.className='scene '+world;
- const pages={0:fleetPage,1:findPage,2:detailPage,3:editPage,4:designPage,5:integrationPage,6:publicFleet,7:publicDetail,8:homePage,9:addressPage};
+ const pages={0:fleetPage,1:findPage,2:detailPage,4:designPage,5:integrationPage,6:publicFleet,7:publicDetail,8:homePage,9:addressPage};
  const inside=pages[active]();
  const previewBar=`<div class="preview-toolbar"><div><strong>Forhåndsvis nettstedet</strong><span class="small">Slik ser flåten ut for besøkende.</span></div>${btn('← Tilbake til '+(previewReturn===0?'min flåte':'publiseringsinnstillinger'),'close-preview','preview-return')}</div>`;
  scene.innerHTML=`<div id="ship-toast" class="toast" role="status"></div>`+(world==='home'?inside:world==='preview'?previewBar+inside:shell(inside));
 }
 function toast(msg){const el=root.querySelector('#ship-toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>{if(el.isConnected)el.classList.remove('show')},3000)}
-function sync(){if(syncState==='refreshing')return;syncState='refreshing';render();syncTimer=setTimeout(()=>{synced='Akkurat nå';syncState='updated';render()},2100)}
+
 function copyText(id){const el=root.querySelector('#'+id);if(!el)return;const txt=el.value||el.textContent;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('Kopiert')).catch(()=>{if(el.select)el.select();else{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}toast('Teksten er valgt – kopier den.')} );return}}catch(e){}if(el.select)el.select();else{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}toast('Teksten er valgt – kopier den.')}
-root.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;let a=b.dataset.action;if(a==='preview-site'){previewReturn=active;show(6);return}if(a==='close-preview'){show(previewReturn);return}if(a.startsWith('go-')){show(a.slice(3));return}if(a.startsWith('detail-')){show(2,a.slice(7));return}if(a.startsWith('edit-tab-')){editTab=Number(a.slice(9));render();return}if(a.startsWith('edit-')){editTab=0;show(3,a.slice(5));return}if(a.startsWith('public-')){show(7,a.slice(7));return}if(a==='add-selected'){matchingSource().filter(v=>picked.has(v.id)&&!fleet.has(v.id)).forEach(v=>{fleet.add(v.id);picked.delete(v.id)});render();toast('Valgte skip lagt til i min flåte.');return}if(a.startsWith('add-')&&/^add-\d+$/.test(a)){let id=Number(a.slice(4));fleet.add(id);picked.delete(id);render();toast(get(id).name+' er lagt til i min flåte.');return}if(a==='do-search'){query=root.querySelector('#search-vessels').value;render()}if(a==='sync')sync();if(a==='save'){toast('Endringer lagret for egen flåte.')}if(a==='save-design'){toast('Utseende lagret.')}if(a.startsWith('layout-')){layout=a.slice(7);render()}if(a.startsWith('device-')){designDevice=a.slice(7);render()}if(a==='copy-url')copyText('public-url');if(a==='copy-code')copyText('embed-code');if(a==='add-domain'){const val=root.querySelector('#new-domain').value.trim();if(val&&!domains.includes(val)){domains.push(val);render()}}if(a.startsWith('remove-domain-')){domains.splice(Number(a.slice(14)),1);render()}});
-root.addEventListener('change',e=>{let t=e.target;if(t.matches('[data-pick]')){let id=Number(t.dataset.pick);t.checked?picked.add(id):picked.delete(id);render()}else if(t.id==='select-all'){matchingSource().filter(v=>!fleet.has(v.id)).forEach(v=>t.checked?picked.add(v.id):picked.delete(v.id));render()}else if(t.id==='search-type'){searchType=t.value;render()}else if(t.id==='publish-toggle'){t.checked?published.add(selected):published.delete(selected);render()}else if(t.matches('[data-field]')){fields[t.dataset.field]=t.checked;render()}else if(t.id==='brand'){brand=t.value;render()}else if(t.id==='headline'){headline=t.value;render()}else if(t.id==='font'){font=t.value;render()}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
-root.addEventListener('input',e=>{let t=e.target;if(t.matches('[data-edit]')){edited[selected]={...(edited[selected]||{}),[t.dataset.edit]:t.value}}else if(t.id==='search-vessels'){query=t.value}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
-root.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='search-vessels'||e.target.id==='fleet-filter')){e.preventDefault();if(e.target.id==='fleet-filter'){filter=e.target.value;updateFleetFilter()}else render()}});
-render();
+root.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;let a=b.dataset.action;if(a==='preview-site'){previewReturn=active;show(6);return}if(a==='close-preview'){show(previewReturn);return}if(a.startsWith('go-')){show(a.slice(3));return}if(a.startsWith('detail-')){show(2,a.slice(7));return}if(a.startsWith('public-')){show(7,a.slice(7));return}if(a==='add-selected'){matchingSource().filter(v=>picked.has(v.id)&&!fleet.has(v.id)).forEach(v=>{fleet.add(v.id);picked.delete(v.id)});render();toast('Valgte skip lagt til i min flåte.');return}if(a.startsWith('add-')&&/^add-\d+$/.test(a)){let id=Number(a.slice(4));fleet.add(id);picked.delete(id);render();toast(get(id).name+' er lagt til i min flåte.');return}if(a==='save'){render();toast('Endringer lagret for egen flåte.')}if(a==='save-design'){toast('Utseende lagret.')}if(a.startsWith('layout-')){layout=a.slice(7);render()}if(a.startsWith('device-')){designDevice=a.slice(7);render()}if(a==='copy-url')copyText('public-url');if(a==='copy-code')copyText('embed-code');if(a==='add-domain'){const val=root.querySelector('#new-domain').value.trim();if(val&&!domains.includes(val)){domains.push(val);render()}}if(a.startsWith('remove-domain-')){domains.splice(Number(a.slice(14)),1);render()}});
+root.addEventListener('change',e=>{let t=e.target;if(t.matches('[data-pick]')){let id=Number(t.dataset.pick);t.checked?picked.add(id):picked.delete(id);render()}else if(t.id==='select-all'){matchingSource().filter(v=>!fleet.has(v.id)).forEach(v=>t.checked?picked.add(v.id):picked.delete(v.id));render()}else if(t.id==='publish-toggle'){t.checked?published.add(selected):published.delete(selected);render()}else if(t.matches('[data-field]')){fields[t.dataset.field]=t.checked;render()}else if(t.id==='brand'){brand=t.value;render()}else if(t.id==='headline'){headline=t.value;render()}else if(t.id==='font'){font=t.value;render()}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
+root.addEventListener('input',e=>{let t=e.target;if(t.matches('[data-edit]')){edited[selected]={...(edited[selected]||{}),[t.dataset.edit]:t.value}}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fleet-filter'){e.preventDefault();filter=e.target.value;updateFleetFilter()}});
+readRoute();
 })();
 </script>
 </div>
