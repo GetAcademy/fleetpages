@@ -224,6 +224,33 @@ body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; color:lig
  #ship-prototype .lightbox{padding:8px}
  #ship-prototype .lightbox-inner{padding:10px}
 }
+
+/* Global app navigation: links for destinations, buttons for actions. */
+#ship-prototype .app-header{gap:18px;align-items:center;min-height:68px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+#ship-prototype .app-header.source-header{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:inset 0 3px 0 #345e91}
+#ship-prototype .app-header.own-header{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:inset 0 3px 0 #087b83}
+#ship-prototype .app-header.source-header .mark{background:#345e91}
+#ship-prototype .app-header.own-header .mark{background:#087b83}
+#ship-prototype .app-header.source-header .context-name{color:light-dark(#345e91,#a5c8fa)}
+#ship-prototype .app-header:not(.source-header) .context-name{color:var(--ink)}
+#ship-prototype .app-header .context-note{color:var(--sub);opacity:1}
+#ship-prototype .global-nav{display:flex;align-items:center;gap:23px;flex-wrap:wrap;margin-left:auto}
+#ship-prototype .global-nav a{display:inline-flex;align-items:center;min-height:36px;padding:7px 0 5px;color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+#ship-prototype .global-nav .nav-source{color:light-dark(#345e91,#a5c8fa)}
+#ship-prototype .global-nav .nav-own{color:light-dark(#087b83,#71d9d3)}
+#ship-prototype .global-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+#ship-prototype .global-nav a[aria-current]{border-color:currentColor;font-weight:700}
+#ship-prototype .global-nav a:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:3px}
+@media(max-width:920px){
+ #ship-prototype .app-header{flex-wrap:wrap;gap:6px 16px}
+ #ship-prototype .global-nav{gap:16px;margin-left:0}
+}
+@media(max-width:550px){
+ #ship-prototype .app-header{padding:12px}
+ #ship-prototype .global-nav{gap:4px 13px;width:100%}
+ #ship-prototype .global-nav a{font-size:12px;min-height:35px;padding:5px 0 3px}
+ #ship-prototype .global-nav a:last-child{white-space:normal}
+}
 </style>
 <div id="ship-scene" class="scene"></div>
 <script>
@@ -403,9 +430,15 @@ window.addEventListener('hashchange',readRoute);
 function panel(title,sub,actions,body){return `<div class="heading"><div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div><div class="actions">${actions||''}</div></div>${body}`}
 
 
+
 function appHeader(world){
  const source=world==='source',own=world==='own';
- return `<header class="app-header ${source?'source-header':own?'own-header':''}"><div class="context-brand"><span class="mark">${ico(source?'database':'waves')}</span><div><div class="context-name">${source?'Shipping Publications':'FleetPages'}</div><div class="context-note">${source?'Skipsdatabasen · kildedata (kun lesing)':world==='combined'?'Skipsopplysninger':'Din flåte og nettpublisering'}</div></div></div><div class="user">${btn('← Forside','go-8','context-button')}</div></header>`;
+ const selectedNav=active===1||(active===2&&source)?1:active===0?0:[4,5,9].includes(active)?4:null;
+ const links=[[8,'Forside',''],[1,'Finn skip','nav-source'],[0,'Min flåte','nav-own'],[4,'Publiseringsinnstillinger','nav-own']];
+ return `<header class="app-header ${source?'source-header':own?'own-header':''}">
+  <div class="context-brand"><span class="mark">${ico(source?'database':'waves')}</span><div><div class="context-name">${source?'Shipping Publications':'FleetPages'}</div>${source?'<div class="context-note">Skipsdatabasen · kildedata (kun lesing)</div>':''}</div></div>
+  <nav class="global-nav" aria-label="Hovedmeny">${links.map(([n,label,cls])=>`<a href="${routeFor(n,selected)}" data-nav="${n}" class="${cls}" ${selectedNav===n?'aria-current="'+(active===n?'page':'location')+'"':''}>${label}</a>`).join('')}</nav>
+ </header>`;
 }
 function homePage(){
  return `<main class="home-body"><div class="home-grid">
@@ -414,11 +447,11 @@ function homePage(){
  </div></main>`;
 }
 
+
 function shell(content){
  const combined=active===2&&fleet.has(selected);
  const source=active===1||(active===2&&!combined);
- const nav=source||combined?'':`<nav class="world-nav" aria-label="FleetPages">${btn(ico('ship')+' Min flåte','go-0','nav '+(active===0?'active':''),active===0?'aria-current="page"':'')}${btn(ico('globe')+' Publiseringsinnstillinger','go-4','nav '+([4,5,9].includes(active)?'active':''),[4,5,9].includes(active)?'aria-current="page"':'')}</nav>`;
- return appHeader(combined?'combined':source?'source':'own')+nav+`<main class="main">${content}</main>`;
+ return appHeader(combined?'combined':source?'source':'own')+`<main class="main">${content}</main>`;
 }
 function fleetMatches(){const q=filter.trim().toLowerCase();return [...fleet].map(data).filter(v=>!q||[v.name,v.type,v.imo,v.mmsi,v.call].some(x=>String(x??'').toLowerCase().includes(q)))}
 function fleetRows(vs){return vs.map(v=>`<tr><td><div class="cellship">${coverPhoto(v,'thumb')}<div>${btn(esc(v.name),'detail-'+v.id,'name-btn')}<span class="small muted">${esc(v.type)} · ${esc(v.loa)} m</span></div></div></td><td>${esc(v.built)}</td><td>${status(v.id)}</td><td>${btn('Åpne','detail-'+v.id)}</td></tr>`).join('')||'<tr><td colspan="4">Ingen skip matcher søket.</td></tr>'}
@@ -429,7 +462,7 @@ function fleetPage(){const vs=fleetMatches();return panel('Min flåte',`${fleet.
 function matchingSource(){return vessels}
 function findPage(){
  const list=matchingSource(), count=list.filter(v=>picked.has(v.id)&&!fleet.has(v.id)).length;
- return panel('Finn skip','',btn('Gå til min flåte '+ico('arrow-right'),'go-0','cross-link'),`<div class="panel pad search-demo" style="margin-bottom:16px">
+ return panel('Finn skip','','',`<div class="panel pad search-demo" style="margin-bottom:16px">
  <div class="search-line"><label class="field search" style="margin:0"><span>Skipsnavn, rederi eller identifikator</span><input aria-label="Søk i skipsdatabasen" value="Fjordvik" disabled></label>${btn('Søk','do-search','primary','disabled')}</div>
  <div class="filter-grid">
  <label class="field"><span>Skipstype / kategori</span><select disabled><option>Alle</option></select></label>
@@ -454,17 +487,17 @@ function overrideField(label,key,value,original){
 }
 function ownDetail(v){
  const local=edited[v.id]||{};
- return `<section class="ship-world own-detail"><header class="world-heading"><div><h2>${ico('ship')} Min flåte</h2><p>Egne opplysninger og overstyringer</p></div>${status(v.id)}</header>
+ return `<section class="ship-world own-detail"><header class="world-heading"><div><h2>${ico('ship')} Min flåte</h2><p>Egne opplysninger og overstyringer</p></div></header>
  <div class="world-content">
  <section class="world-section"><h3 style="margin-bottom:6px">Presentasjon</h3><p class="muted small" style="margin-bottom:14px">Tomme overstyringsfelt bruker verdiene fra skipsdatabasen.</p>${overrideField('Visningsnavn','name',local.name,v.name)}${overrideField('Visningstype','type',local.type,v.type)}<label class="field"><span>Presentasjonstekst</span><textarea data-edit="desc" placeholder="Skriv en egen beskrivelse av skipet">${esc(local.desc||'')}</textarea></label></section>
  ${imageManager(v)}
- <section class="world-section"><h3>Nettpublisering</h3><label class="check-row" style="margin-top:13px"><input type="checkbox" id="publish-toggle" ${published.has(v.id)?'checked':''}> Vis skipet på nettstedet</label><p class="muted small" style="margin-top:7px">${published.has(v.id)?'Synlig for besøkende.':'Ikke synlig for besøkende ennå.'}</p></section>
+ <section class="world-section"><h3>Nettpublisering</h3><label class="check-row" style="margin-top:13px"><input type="checkbox" id="publish-toggle" ${published.has(v.id)?'checked':''}> Vis skipet på nettstedet</label></section>
  <div class="save-row">${btn('Lagre endringer','save','cross-action')}</div></div></section>`
 }
 function detailPage(){
  const v=get(selected),inFleet=fleet.has(v.id);
  const actions=inFleet?'':btn(ico('plus')+' Legg til i min flåte','add-'+v.id,'cross-action');
- return `<nav class="ship-context-nav" aria-label="Skipsnavigasjon">${btn('← Finn skip','go-1','plain')}${inFleet?btn('← Min flåte','go-0','plain'):''}</nav>`+panel(esc(v.name),'',actions,`<div class="ship-columns ${inFleet?'both':''}">${sourceDetail(v,inFleet)}${inFleet?ownDetail(v):''}</div>`)
+ return panel(esc(v.name),'',actions,`<div class="ship-columns ${inFleet?'both':''}">${sourceDetail(v,inFleet)}${inFleet?ownDetail(v):''}</div>`)
 }
 function publicationTabs(which){return `<nav class="subnav" aria-label="Publiseringsinnstillinger">${[[4,'Utseende'],[9,'Publiseringsadresse'],[5,'Integrasjon']].map(([n,label])=>btn(label,'go-'+n,which===n?'active':'',which===n?'aria-current="page"':'')).join('')}</nav>`}
 const previewButton=()=>btn(ico('external-link')+' Forhåndsvis nettstedet','preview-site','primary');
@@ -489,7 +522,7 @@ function render(){
 function toast(msg){const el=root.querySelector('#ship-toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>{if(el.isConnected)el.classList.remove('show')},3000)}
 
 function copyText(id){const el=root.querySelector('#'+id);if(!el)return;const txt=el.value||el.textContent;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('Kopiert')).catch(()=>{if(el.select)el.select();else{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}toast('Teksten er valgt – kopier den.')} );return}}catch(e){}if(el.select)el.select();else{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}toast('Teksten er valgt – kopier den.')}
-root.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b){if(lightbox&&e.target.classList?.contains('lightbox'))closeLightbox();return;}let a=b.dataset.action;if(handleGalleryAction(a))return;if(a==='preview-site'){previewReturn=active;show(6);return}if(a==='close-preview'){show(previewReturn);return}if(a.startsWith('go-')){show(a.slice(3));return}if(a.startsWith('detail-')){show(2,a.slice(7));return}if(a.startsWith('public-')){show(7,a.slice(7));return}if(a==='add-selected'){matchingSource().filter(v=>picked.has(v.id)&&!fleet.has(v.id)).forEach(v=>{fleet.add(v.id);picked.delete(v.id)});render();toast('Valgte skip lagt til i min flåte.');return}if(a.startsWith('add-')&&/^add-\d+$/.test(a)){let id=Number(a.slice(4));fleet.add(id);picked.delete(id);render();toast(get(id).name+' er lagt til i min flåte.');return}if(a==='save'){render();toast('Endringer lagret for egen flåte.')}if(a==='save-design'){toast('Utseende lagret.')}if(a.startsWith('layout-')){layout=a.slice(7);render()}if(a.startsWith('device-')){designDevice=a.slice(7);render()}if(a==='copy-url')copyText('public-url');if(a==='copy-code')copyText('embed-code');if(a==='add-domain'){const val=root.querySelector('#new-domain').value.trim();if(val&&!domains.includes(val)){domains.push(val);render()}}if(a.startsWith('remove-domain-')){domains.splice(Number(a.slice(14)),1);render()}});
+root.addEventListener('click',e=>{const b=e.target.closest('button[data-action], a[data-nav]');if(b?.dataset.nav!==undefined){if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(e.button===0||e.button===undefined)){e.preventDefault();show(Number(b.dataset.nav))}return}if(!b){if(lightbox&&e.target.classList?.contains('lightbox'))closeLightbox();return;}let a=b.dataset.action;if(handleGalleryAction(a))return;if(a==='preview-site'){previewReturn=active;show(6);return}if(a==='close-preview'){show(previewReturn);return}if(a.startsWith('go-')){show(a.slice(3));return}if(a.startsWith('detail-')){show(2,a.slice(7));return}if(a.startsWith('public-')){show(7,a.slice(7));return}if(a==='add-selected'){matchingSource().filter(v=>picked.has(v.id)&&!fleet.has(v.id)).forEach(v=>{fleet.add(v.id);picked.delete(v.id)});render();toast('Valgte skip lagt til i min flåte.');return}if(a.startsWith('add-')&&/^add-\d+$/.test(a)){let id=Number(a.slice(4));fleet.add(id);picked.delete(id);render();toast(get(id).name+' er lagt til i min flåte.');return}if(a==='save'){render();toast('Endringer lagret for egen flåte.')}if(a==='save-design'){toast('Utseende lagret.')}if(a.startsWith('layout-')){layout=a.slice(7);render()}if(a.startsWith('device-')){designDevice=a.slice(7);render()}if(a==='copy-url')copyText('public-url');if(a==='copy-code')copyText('embed-code');if(a==='add-domain'){const val=root.querySelector('#new-domain').value.trim();if(val&&!domains.includes(val)){domains.push(val);render()}}if(a.startsWith('remove-domain-')){domains.splice(Number(a.slice(14)),1);render()}});
 root.addEventListener('change',e=>{let t=e.target;if(t.id==='photo-mode'){imageSettings(selected).mode=t.value;delete publicSelection[selected];render();return}if(t.id==='upload-photos'){addUploads(t.files);return}if(t.matches('[data-pick]')){let id=Number(t.dataset.pick);t.checked?picked.add(id):picked.delete(id);render()}else if(t.id==='select-all'){matchingSource().filter(v=>!fleet.has(v.id)).forEach(v=>t.checked?picked.add(v.id):picked.delete(v.id));render()}else if(t.id==='publish-toggle'){t.checked?published.add(selected):published.delete(selected);render()}else if(t.matches('[data-field]')){fields[t.dataset.field]=t.checked;render()}else if(t.id==='brand'){brand=t.value;render()}else if(t.id==='headline'){headline=t.value;render()}else if(t.id==='font'){font=t.value;render()}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
 root.addEventListener('input',e=>{let t=e.target;if(t.matches('[data-edit]')){edited[selected]={...(edited[selected]||{}),[t.dataset.edit]:t.value}}else if(t.id==='fleet-filter'){filter=t.value;updateFleetFilter()}});
 root.addEventListener('keydown',e=>{if(lightbox){if(e.key==='Escape'){e.preventDefault();closeLightbox();return}if(e.key==='Tab'){const el=root.querySelector('.lightbox-inner');const buttons=el?.querySelectorAll('button');if(buttons?.length){const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepLightbox(e.key==='ArrowLeft'?-1:1);return}}if(e.key==='Enter'&&e.target.id==='fleet-filter'){e.preventDefault();filter=e.target.value;updateFleetFilter()}});
