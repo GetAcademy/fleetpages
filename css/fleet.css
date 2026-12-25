@@ -1,0 +1,225 @@
+#ship-prototype .tablewrap {
+  overflow: auto;
+  max-width: 100%;
+}
+
+#ship-prototype table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+
+#ship-prototype th {
+  color: var(--sub);
+  font-size: 11px;
+  letter-spacing: .03em;
+  font-weight: 650;
+  background: var(--page);
+  padding: 11px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#ship-prototype td {
+  padding: 12px 10px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+#ship-prototype td:first-child,
+#ship-prototype th:first-child {
+  padding-left: 14px;
+}
+
+#ship-prototype .cellship {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+#ship-prototype .name-btn {
+  display: block;
+  padding: 0 !important;
+  min-height: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  color: var(--ink) !important;
+  font-weight: 650;
+  text-align: left;
+}
+
+#ship-prototype .name-btn:hover {
+  color: var(--teal) !important;
+  text-decoration: underline;
+}
+
+#ship-prototype .thumb {
+  height: 46px;
+  width: 64px;
+  border-radius: 5px;
+  flex: none;
+}
+
+@media(max-width:550px) {
+  #ship-prototype .thumb {
+    width: 50px;
+    height: 38px;
+  }
+
+  #ship-prototype .tablewrap table {
+    min-width: 520px;
+  }
+}
+
+#ship-prototype .search-demo .demo-note {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 12px;
+}
+
+#ship-prototype .search-demo input:disabled,
+#ship-prototype .search-demo select:disabled {
+  cursor: not-allowed;
+  background: light-dark(#eef3f8, #203346);
+  color: var(--sub);
+  opacity: 1;
+}
+
+#ship-prototype .search-demo .search {
+  min-width: 200px;
+  margin: 0;
+}
+
+#ship-prototype .search-demo .search input {
+  padding-left: 10px !important;
+}
+
+#ship-prototype .search-demo .search-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+#ship-prototype .search-demo .filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, minmax(90px, .65fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#ship-prototype .search-demo .filter-grid label {
+  margin: 0;
+  min-width: 0;
+}
+
+#ship-prototype .search-demo .search-line button {
+  height: 40px;
+  align-self: flex-end;
+}
+
+@media(max-width:760px) {
+  #ship-prototype .search-demo .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:550px) {
+  #ship-prototype .search-demo .search-line {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  #ship-prototype .search-demo .search-line button {
+    width: 100%;
+  }
+}
+
+#ship-prototype .cellship .thumb {
+  width: 96px;
+  height: 54px;
+  flex: none;
+  min-height: 0;
+}
+
+#ship-prototype .cellship>div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#ship-prototype .cellship .name-btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#ship-prototype .fleet-table {
+  table-layout: fixed;
+}
+
+#ship-prototype .fleet-table th:nth-child(2) {
+  width: 15%;
+}
+
+#ship-prototype .fleet-table th:nth-child(3) {
+  width: 22%;
+}
+
+#ship-prototype .fleet-table th:last-child {
+  width: 100px;
+}
+
+@media(max-width:760px) {
+  #ship-prototype .cellship .thumb {
+    width: 80px;
+    height: 45px;
+  }
+
+  #ship-prototype .tablewrap .fleet-table {
+    min-width: 0;
+  }
+
+  #ship-prototype .fleet-table thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  #ship-prototype .fleet-table,
+  #ship-prototype .fleet-table tbody {
+    display: block;
+  }
+
+  #ship-prototype .fleet-table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 9px 12px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  #ship-prototype .fleet-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  #ship-prototype .fleet-table td:first-child {
+    grid-column: 1/-1;
+  }
+
+  #ship-prototype .fleet-table td:nth-child(2)::before {
+    content: "Byggeår ";
+    color: var(--sub);
+  }
+
+  #ship-prototype .fleet-table .status {
+    font-size: 11px;
+  }
+
+  #ship-prototype .fleet-table td:last-child button:not(.name-btn) {
+    padding: 5px 9px;
+  }
+}
